@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>تحويل الدقائق إلى ثواني</title>
+  </head>
+  <body>
+    <h1>تحويل الدقائق إلى ثواني</h1>
+
+    <label for="minutes">عدد الدقائق</label>
+    <input id="minutes" type="number" min="0" step="any">
+    <p>النتيجة بالثواني: <output id="result" for="minutes">—</output></p>
+
+    <script type="module">
+      import { minutesToSeconds } from './converter.mjs';
+
+      const minutes = document.getElementById('minutes');
+      const result = document.getElementById('result');
+
+      minutes.addEventListener('input', () => {
+        if (minutes.value === '' || !minutes.validity.valid) {
+          result.value = '—';
+          return;
+        }
+
+        result.value = minutesToSeconds(minutes.valueAsNumber);
+      });
+    </script>
+  </body>
+</html>
