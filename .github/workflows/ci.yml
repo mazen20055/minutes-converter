@@ -18,3 +18,20 @@ jobs:
 
       - name: Run conversion tests
         run: node --test converter.test.mjs
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get project files
+        uses: actions/checkout@v4
+
+      - name: Prepare website files
+        run: |
+          mkdir -p dist
+          cp index.html converter.mjs dist/
+
+      - name: Upload website for deployment
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
